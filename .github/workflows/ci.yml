@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbitlang/setup-moonbit@v0.1
+      - run: moon fmt --check
+      - run: moon check --target wasm-gc --deny-warn
+      - run: moon check --target wasm --deny-warn
+      - run: moon check --target js --deny-warn
+      - run: moon test --target wasm-gc
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbitlang/setup-moonbit@v0.1
+      - run: moon check --target native --deny-warn
+      - run: moon test --target native
